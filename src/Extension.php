@@ -712,6 +712,29 @@ if ($phpUnitVersionSeries->major()->isOneOf(
                 $maximumWidth,
             );
 
+            /**
+             * @see https://github.com/sebastianbergmann/phpunit/pull/6597
+             */
+            $outputIsCompact = \method_exists($configuration, 'outputIsCompact') && $configuration->outputIsCompact();
+
+            if ($outputIsCompact) {
+                $compactMaximumCount = $maximumCount;
+
+                if (!$parameters->has('maximum-count')) {
+                    $compactMaximumCount = MaximumCount::unlimited();
+                }
+
+                $reporter = new Reporter\Compact\CompactReporter(
+                    new Renderer\Printer(\fopen(
+                        $target,
+                        'wb',
+                    )),
+                    new Renderer\CompactRenderer(new Renderer\Sanitizer()),
+                    new Reporter\DurationFormatter(),
+                    $compactMaximumCount,
+                );
+            }
+
             if ($gitHubActionsAnnotations->isOneOf(
                 GitHubActionsAnnotations::auto(),
                 GitHubActionsAnnotations::enabled(),
@@ -746,11 +769,21 @@ if ($phpUnitVersionSeries->major()->isOneOf(
                     $collector,
                     Version\Series::fromString(Runner\Version::series()),
                 ),
-                new Subscriber\TestRunner\ExecutionFinishedSubscriber(
+            );
+
+            if ($outputIsCompact) {
+                $facade->registerSubscriber(new Subscriber\Application\FinishedSubscriber(
                     $collector,
                     $reporter,
-                ),
-            );
+                ));
+
+                return;
+            }
+
+            $facade->registerSubscriber(new Subscriber\TestRunner\ExecutionFinishedSubscriber(
+                $collector,
+                $reporter,
+            ));
         }
     }
 
