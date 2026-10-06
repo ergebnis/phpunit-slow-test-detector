@@ -33,6 +33,10 @@ For a full diff see [`2.26.0...2.27.0`][2.26.0...2.27.0].
 - Added support for emitting slow tests as GitHub Actions annotations ([#775]), by [@localheinz]
 - Added the file and line of the test method to GitHub Actions annotations ([#963]), by [@localheinz]
 
+### Added
+
+- Added rendering of slow tests as records matching the compact output of `phpunit/phpunit:^13.5.0` when compact output is enabled ([#939]), by [@localheinz]
+
 ### Removed
 
 - Dropped support for PHP 7.0 ([#943]), by [@localheinz]
@@ -570,6 +574,7 @@ For a full diff see [`7afa59c...1.0.0`][7afa59c...1.0.0].
 [#788]: https://github.com/ergebnis/phpunit-slow-test-detector/pull/788
 [#891]: https://github.com/ergebnis/phpunit-slow-test-detector/pull/891
 [#912]: https://github.com/ergebnis/phpunit-slow-test-detector/pull/912
+[#939]: https://github.com/ergebnis/phpunit-slow-test-detector/pull/939
 [#943]: https://github.com/ergebnis/phpunit-slow-test-detector/pull/943
 [#946]: https://github.com/ergebnis/phpunit-slow-test-detector/pull/946
 [#948]: https://github.com/ergebnis/phpunit-slow-test-detector/pull/948
