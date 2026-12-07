@@ -61,74 +61,76 @@ final class TestDescriptionTest extends Framework\TestCase
     }
 
     /**
-     * @dataProvider provideTestDescriptionMaximumWidthAndExpectedTruncatedTestDescription
+     * @dataProvider provideValueMaximumWidthAndExpectedTruncatedTestDescription
      */
     public function testTruncatedToReturnsTruncatedTestDescriptionWhenWidthIsGreaterThanMaximumWidth(
-        TestDescription $testDescription,
+        string $value,
         Width $maximumWidth,
         TestDescription $expectedTruncatedTestDescription
     ): void {
+        $testDescription = TestDescription::fromString($value);
+
         $truncated = $testDescription->truncatedTo($maximumWidth);
 
         self::assertEquals($expectedTruncatedTestDescription, $truncated);
     }
 
     /**
-     * @return \Generator<string, array{0: TestDescription, 1: Width, 2: TestDescription}>
+     * @return \Generator<string, array{0: string, 1: Width, 2: TestDescription}>
      */
-    public static function provideTestDescriptionMaximumWidthAndExpectedTruncatedTestDescription(): iterable
+    public static function provideValueMaximumWidthAndExpectedTruncatedTestDescription(): iterable
     {
         $values = [
             'combining-mark-at-end-of-head' => [
-                TestDescription::fromString("FooTest::testCafe\xCC\x81Sleeper with data set #0 (1000)"),
+                "FooTest::testCafe\xCC\x81Sleeper with data set #0 (1000)",
                 Width::fromInt(34),
                 TestDescription::fromString("FooTest::testCafe\xCC\x81…ta set #0 (1000)"),
             ],
             'combining-mark-at-start-of-tail' => [
-                TestDescription::fromString("FooTest::testSleeperSleeps with data set \"cafe\xCC\x81 with milk\""),
+                "FooTest::testSleeperSleeps with data set \"cafe\xCC\x81 with milk\"",
                 Width::fromInt(24),
                 TestDescription::fromString('FooTest::tes… with milk"'),
             ],
             'even-width-for-head-and-tail' => [
-                TestDescription::fromString('FooTest::testSleeperSleepsLongerThanMaximumDuration with data set #0 (1000)'),
+                'FooTest::testSleeperSleepsLongerThanMaximumDuration with data set #0 (1000)',
                 Width::fromInt(29),
                 TestDescription::fromString('FooTest::testS… set #0 (1000)'),
             ],
             'maximum-width-of-one' => [
-                TestDescription::fromString('FooTest::testSleeperSleepsLongerThanMaximumDuration with data set #0 (1000)'),
+                'FooTest::testSleeperSleepsLongerThanMaximumDuration with data set #0 (1000)',
                 Width::fromInt(1),
                 TestDescription::fromString('…'),
             ],
             'multibyte' => [
-                TestDescription::fromString('FooTest::testWithÄÖÜÄÖÜÄÖÜÄÖÜÄÖÜÄÖÜÄÖÜÄÖÜ'),
+                'FooTest::testWithÄÖÜÄÖÜÄÖÜÄÖÜÄÖÜÄÖÜÄÖÜÄÖÜ',
                 Width::fromInt(29),
                 TestDescription::fromString('FooTest::testW…ÖÜÄÖÜÄÖÜÄÖÜÄÖÜ'),
             ],
             'odd-width-for-head-and-tail' => [
-                TestDescription::fromString('FooTest::testSleeperSleepsLongerThanMaximumDuration with data set #0 (1000)'),
+                'FooTest::testSleeperSleepsLongerThanMaximumDuration with data set #0 (1000)',
                 Width::fromInt(30),
                 TestDescription::fromString('FooTest::testSl… set #0 (1000)'),
             ],
             'wide-character-not-fitting-into-head' => [
-                TestDescription::fromString('FooTest::test日本語日本語日本語日本語日本語'),
+                'FooTest::test日本語日本語日本語日本語日本語',
                 Width::fromInt(29),
                 TestDescription::fromString('FooTest::test…語日本語日本語'),
             ],
             'wide-character-not-fitting-into-head-and-tail' => [
-                TestDescription::fromString('FooTest::test日本語日本語日本語日本語日本語'),
+                'FooTest::test日本語日本語日本語日本語日本語',
                 Width::fromInt(28),
                 TestDescription::fromString('FooTest::test…日本語日本語'),
             ],
             'wide-characters' => [
-                TestDescription::fromString('FooTest::testWith日本語日本語日本語日本語'),
+                'FooTest::testWith日本語日本語日本語日本語',
                 Width::fromInt(29),
                 TestDescription::fromString('FooTest::testW…語日本語日本語'),
             ],
         ];
 
-        foreach ($values as $key => [$testDescription, $maximumWidth, $expectedTruncatedTestDescription]) {
+        foreach ($values as $key => [$value, $maximumWidth, $expectedTruncatedTestDescription]) {
             yield $key => [
-                $testDescription,
+                $value,
                 $maximumWidth,
                 $expectedTruncatedTestDescription,
             ];
