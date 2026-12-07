@@ -100,30 +100,28 @@ final class GitHubWorkspaceTest extends Framework\TestCase
     }
 
     /**
-     * @dataProvider provideValueThatContainsFile
+     * @dataProvider provideGitHubWorkspaceThatContainsFile
      */
-    public function testRelativePathOfReturnsRelativePathWhenFileIsInGitHubWorkspace(string $value): void
+    public function testRelativePathOfReturnsRelativePathWhenFileIsInGitHubWorkspace(GitHubWorkspace $gitHubWorkspace): void
     {
-        $gitHubWorkspace = GitHubWorkspace::fromString($value);
-
         $file = File::fromString('/home/runner/work/foo/foo/test/FooTest.php');
 
         self::assertEquals(File::fromString('test/FooTest.php'), $gitHubWorkspace->relativePathOf($file));
     }
 
     /**
-     * @return \Generator<string, array{0: string}>
+     * @return \Generator<string, array{0: GitHubWorkspace}>
      */
-    public static function provideValueThatContainsFile(): iterable
+    public static function provideGitHubWorkspaceThatContainsFile(): iterable
     {
         $values = [
-            'with-trailing-directory-separator' => '/home/runner/work/foo/foo/',
-            'without-trailing-directory-separator' => '/home/runner/work/foo/foo',
+            'with-trailing-directory-separator' => GitHubWorkspace::fromString('/home/runner/work/foo/foo/'),
+            'without-trailing-directory-separator' => GitHubWorkspace::fromString('/home/runner/work/foo/foo'),
         ];
 
-        foreach ($values as $key => $value) {
+        foreach ($values as $key => $gitHubWorkspace) {
             yield $key => [
-                $value,
+                $gitHubWorkspace,
             ];
         }
     }
