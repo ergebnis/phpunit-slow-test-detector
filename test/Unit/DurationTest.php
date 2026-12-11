@@ -32,7 +32,7 @@ final class DurationTest extends Framework\TestCase
     /**
      * @dataProvider \Ergebnis\PHPUnit\SlowTestDetector\Test\DataProvider\IntProvider::lessThanZero
      */
-    public function testFromSecondsAndNanosecondsRejectsSecondsLessThanZero(int $seconds): void
+    public function testFromSecondsAndNanosecondsThrowsInvalidSecondsWhenSecondsAreLessThanZero(int $seconds): void
     {
         $nanoseconds = self::faker()->numberBetween(0, 999999999);
 
@@ -47,7 +47,7 @@ final class DurationTest extends Framework\TestCase
     /**
      * @dataProvider \Ergebnis\PHPUnit\SlowTestDetector\Test\DataProvider\IntProvider::lessThanZero
      */
-    public function testFromSecondsAndNanosecondsRejectsNanosecondsLessThanZero(int $nanoseconds): void
+    public function testFromSecondsAndNanosecondsThrowsInvalidNanosecondsWhenNanosecondsAreLessThanZero(int $nanoseconds): void
     {
         $seconds = self::faker()->numberBetween(0, 123);
 
@@ -62,7 +62,7 @@ final class DurationTest extends Framework\TestCase
     /**
      * @dataProvider \Ergebnis\PHPUnit\SlowTestDetector\Test\DataProvider\IntProvider::greaterThanOne
      */
-    public function testFromSecondsAndNanosecondsRejectsNanosecondsGreaterThan999999999(int $offset): void
+    public function testFromSecondsAndNanosecondsThrowsInvalidNanosecondsWhenNanosecondsAreGreaterThan999999999(int $offset): void
     {
         $seconds = self::faker()->numberBetween(0, 123);
         $nanoseconds = 999999999 + $offset;
@@ -94,7 +94,7 @@ final class DurationTest extends Framework\TestCase
     /**
      * @dataProvider \Ergebnis\PHPUnit\SlowTestDetector\Test\DataProvider\IntProvider::lessThanZero
      */
-    public function testFromMillisecondsRejectsInvalidValue(int $milliseconds): void
+    public function testFromMillisecondsThrowsInvalidMillisecondsWhenValueIsInvalid(int $milliseconds): void
     {
         $this->expectException(Exception\InvalidMilliseconds::class);
 
