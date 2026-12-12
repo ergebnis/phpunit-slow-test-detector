@@ -30,7 +30,7 @@ final class CountTest extends Framework\TestCase
     /**
      * @dataProvider \Ergebnis\PHPUnit\SlowTestDetector\Test\DataProvider\IntProvider::lessThanZero
      */
-    public function testFromIntRejectsInvalidValue(int $value): void
+    public function testFromIntThrowsInvalidCountWhenValueIsInvalid(int $value): void
     {
         $this->expectException(Exception\InvalidCount::class);
 
