@@ -34,7 +34,7 @@ final class TimeKeeperTest extends Framework\TestCase
 {
     use Test\Util\Helper;
 
-    public function testStopThrowsPhaseNotStartedExceptionWhenPhaseHasNotBeenStarted(): void
+    public function testStopThrowsPhaseNotStartedWhenPhaseHasNotBeenStarted(): void
     {
         $faker = self::faker();
 
