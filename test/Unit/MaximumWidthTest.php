@@ -45,7 +45,7 @@ final class MaximumWidthTest extends Framework\TestCase
         self::assertTrue($maximumWidth->isUnlimited());
     }
 
-    public function testFromWidthRejectsWidthLessThanMinimum(): void
+    public function testFromWidthThrowsInvalidMaximumWidthWhenWidthIsLessThanMinimum(): void
     {
         $width = Width::fromInt(self::faker()->numberBetween(0, 79));
 

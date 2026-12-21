@@ -31,7 +31,7 @@ final class TimeTest extends Framework\TestCase
 {
     use Test\Util\Helper;
 
-    public function testFromSecondsAndNanosecondsRejectsNegativeSeconds(): void
+    public function testFromSecondsAndNanosecondsThrowsInvalidSecondsWhenSecondsAreNegative(): void
     {
         $this->expectException(Exception\InvalidSeconds::class);
 
@@ -41,7 +41,7 @@ final class TimeTest extends Framework\TestCase
         );
     }
 
-    public function testFromSecondsAndNanosecondsRejectsNegativeNanoseconds(): void
+    public function testFromSecondsAndNanosecondsThrowsInvalidNanosecondsWhenNanosecondsAreNegative(): void
     {
         $this->expectException(Exception\InvalidNanoseconds::class);
 
@@ -51,7 +51,7 @@ final class TimeTest extends Framework\TestCase
         );
     }
 
-    public function testFromSecondsAndNanosecondsRejectsNanosecondsGreaterThan999999999(): void
+    public function testFromSecondsAndNanosecondsThrowsInvalidNanosecondsWhenNanosecondsAreGreaterThan999999999(): void
     {
         $this->expectException(Exception\InvalidNanoseconds::class);
 
@@ -80,7 +80,7 @@ final class TimeTest extends Framework\TestCase
     /**
      * @dataProvider provideStartGreaterThanEnd
      */
-    public function testDurationRejectsStartGreaterThanEnd(
+    public function testDurationThrowsInvalidStartWhenStartIsGreaterThanEnd(
         int $startSeconds,
         int $startNanoseconds,
         int $endSeconds,

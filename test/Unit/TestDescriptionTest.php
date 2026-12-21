@@ -31,7 +31,7 @@ final class TestDescriptionTest extends Framework\TestCase
      * @dataProvider \Ergebnis\PHPUnit\SlowTestDetector\Test\DataProvider\StringProvider::blank
      * @dataProvider \Ergebnis\PHPUnit\SlowTestDetector\Test\DataProvider\StringProvider::empty
      */
-    public function testFromStringRejectsInvalidValue(string $value): void
+    public function testFromStringThrowsInvalidTestDescriptionWhenValueIsInvalid(string $value): void
     {
         $this->expectException(Exception\InvalidTestDescription::class);
 

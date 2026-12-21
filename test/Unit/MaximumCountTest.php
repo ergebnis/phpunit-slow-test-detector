@@ -29,7 +29,7 @@ final class MaximumCountTest extends Framework\TestCase
 {
     use Test\Util\Helper;
 
-    public function testFromCountRejectsInvalidCount(): void
+    public function testFromCountThrowsInvalidMaximumCountWhenCountIsInvalid(): void
     {
         $count = Count::fromInt(0);
 

@@ -39,7 +39,7 @@ final class SeriesTest extends Framework\TestCase
      * @dataProvider \Ergebnis\PHPUnit\SlowTestDetector\Test\DataProvider\StringProvider::arbitrary
      * @dataProvider provideInvalidValue
      */
-    public function testFromStringRejectsInvalidValue(string $value): void
+    public function testFromStringThrowsInvalidArgumentExceptionWhenValueIsInvalid(string $value): void
     {
         $this->expectException(\InvalidArgumentException::class);
         $this->expectExceptionMessage(\sprintf(

@@ -27,7 +27,7 @@ final class MajorTest extends Framework\TestCase
     /**
      * @dataProvider \Ergebnis\PHPUnit\SlowTestDetector\Test\DataProvider\IntProvider::lessThanZero
      */
-    public function testFromIntRejectsInvalidValue(int $value): void
+    public function testFromIntThrowsInvalidArgumentExceptionWhenValueIsInvalid(int $value): void
     {
         $this->expectException(\InvalidArgumentException::class);
         $this->expectExceptionMessage(\sprintf(

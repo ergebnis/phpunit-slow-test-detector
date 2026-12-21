@@ -30,7 +30,7 @@ final class WidthTest extends Framework\TestCase
     /**
      * @dataProvider \Ergebnis\PHPUnit\SlowTestDetector\Test\DataProvider\IntProvider::lessThanZero
      */
-    public function testFromIntRejectsInvalidValue(int $value): void
+    public function testFromIntThrowsInvalidWidthWhenValueIsInvalid(int $value): void
     {
         $this->expectException(Exception\InvalidWidth::class);
 
