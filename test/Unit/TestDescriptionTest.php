@@ -49,11 +49,13 @@ final class TestDescriptionTest extends Framework\TestCase
 
     public function testTruncatedToReturnsTestDescriptionWhenWidthIsNotGreaterThanMaximumWidth(): void
     {
-        $value = self::faker()->sentence();
+        $faker = self::faker();
+
+        $value = $faker->sentence();
 
         $testDescription = TestDescription::fromString($value);
 
-        $maximumWidth = Width::fromInt($testDescription->width()->toInt() + self::faker()->randomDigit());
+        $maximumWidth = Width::fromInt($testDescription->width()->toInt() + $faker->randomDigit());
 
         $truncated = $testDescription->truncatedTo($maximumWidth);
 
