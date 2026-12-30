@@ -253,6 +253,39 @@ jobs:
 
           exit "${exit_status}"
 
+  docker-build:
+    name: "Docker Build"
+
+    permissions:
+      contents: "read"
+
+    runs-on: "ubuntu-26.04"
+
+    timeout-minutes: 5
+
+    strategy:
+      fail-fast: false
+      matrix:
+        docker-image:
+          - "php74"
+          - "php81"
+          - "php82"
+          - "php83"
+          - "php85"
+
+    steps:
+      - name: "Checkout"
+        uses: "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1" # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: "Build Docker image phpunit-slow-test-detector-${{ matrix.docker-image }}"
+        run: "docker image build --tag phpunit-slow-test-detector-${{ matrix.docker-image }} .docker/${{ matrix.docker-image }}/"
+
+      - name: "Build Docker image phpunit-slow-test-detector-php74-xdebug"
+        if: "matrix.docker-image == 'php74'"
+        run: "docker image build --tag phpunit-slow-test-detector-php74-xdebug .docker/php74-xdebug/"
+
   github-actions-analysis:
     name: "GitHub Actions Analysis"
 
