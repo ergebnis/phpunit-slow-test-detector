@@ -225,6 +225,34 @@ jobs:
       - name: "Run maglnet/composer-require-checker"
         run: ".phive/composer-require-checker check --ansi --config-file=$(pwd)/composer-require-checker.json --verbose"
 
+  docker-analysis:
+    name: "Docker Analysis"
+
+    permissions:
+      contents: "read"
+
+    runs-on: "ubuntu-26.04"
+
+    steps:
+      - name: "Checkout"
+        uses: "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1" # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: "Run hadolint"
+        run: |
+          exit_status=0
+
+          while IFS= read -r dockerfile; do
+            echo "Linting ${dockerfile}"
+
+            if ! docker container run --interactive --rm "hadolint/hadolint:v2.17.0@sha256:fcfb13bca1f605f3eb57d6afe57feb3451d1d4cbdfee1d3bdeeb3e7275b0f569" < "${dockerfile}"; then
+              exit_status=1
+            fi
+          done < <(find .docker -name "Dockerfile" -type f | sort)
+
+          exit "${exit_status}"
+
   github-actions-analysis:
     name: "GitHub Actions Analysis"
 
