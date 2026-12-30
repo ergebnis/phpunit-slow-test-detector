@@ -12,9 +12,8 @@ coding-standards: docker-build vendor ## Lints YAML files with yamllint, normali
 	docker container run --rm --volume $(CURDIR):/app --volume composer-cache:/root/.composer phpunit-slow-test-detector-php74 -c "vendor/bin/php-cs-fixer fix --ansi --config=.php-cs-fixer.php --diff --show-progress=dots --verbose"
 
 .PHONY: dependency-analysis
-dependency-analysis: docker-build vendor ## Runs a dependency analysis with maglnet/composer-require-checker
-	docker container run --rm --volume $(CURDIR):/app --volume composer-cache:/root/.composer phpunit-slow-test-detector-php74 -c "PHIVE_HOME=.build/phive phive install --trust-gpg-keys 0x2DF45277AEF09A2F,0x033E5F8D801A2F8D"
-	docker container run --rm --volume $(CURDIR):/app --volume composer-cache:/root/.composer phpunit-slow-test-detector-php74 -c ".phive/composer-require-checker check --ansi --config-file=/app/composer-require-checker.json --verbose"
+dependency-analysis: docker-build vendor ## Runs a dependency analysis with shipmonk/composer-dependency-analyser
+	docker container run --rm --volume $(CURDIR):/app --volume composer-cache:/root/.composer phpunit-slow-test-detector-php74 -c "vendor/bin/composer-dependency-analyser --config=composer-dependency-analyser.php --verbose"
 
 .PHONY: docker-build
 docker-build: docker-lint ## Builds Docker images
