@@ -27,12 +27,12 @@ docker-build: docker-lint ## Builds Docker images
 
 .PHONY: docker-lint
 docker-lint: ## Lints Dockerfiles with hadolint
-	docker container run --rm --interactive hadolint/hadolint < .docker/php74/Dockerfile
-	docker container run --rm --interactive hadolint/hadolint < .docker/php74-xdebug/Dockerfile
-	docker container run --rm --interactive hadolint/hadolint < .docker/php81/Dockerfile
-	docker container run --rm --interactive hadolint/hadolint < .docker/php82/Dockerfile
-	docker container run --rm --interactive hadolint/hadolint < .docker/php83/Dockerfile
-	docker container run --rm --interactive hadolint/hadolint < .docker/php85/Dockerfile
+	docker container run --rm --interactive hadolint/hadolint:v2.17.0@sha256:fcfb13bca1f605f3eb57d6afe57feb3451d1d4cbdfee1d3bdeeb3e7275b0f569 < .docker/php74/Dockerfile
+	docker container run --rm --interactive hadolint/hadolint:v2.17.0@sha256:fcfb13bca1f605f3eb57d6afe57feb3451d1d4cbdfee1d3bdeeb3e7275b0f569 < .docker/php74-xdebug/Dockerfile
+	docker container run --rm --interactive hadolint/hadolint:v2.17.0@sha256:fcfb13bca1f605f3eb57d6afe57feb3451d1d4cbdfee1d3bdeeb3e7275b0f569 < .docker/php81/Dockerfile
+	docker container run --rm --interactive hadolint/hadolint:v2.17.0@sha256:fcfb13bca1f605f3eb57d6afe57feb3451d1d4cbdfee1d3bdeeb3e7275b0f569 < .docker/php82/Dockerfile
+	docker container run --rm --interactive hadolint/hadolint:v2.17.0@sha256:fcfb13bca1f605f3eb57d6afe57feb3451d1d4cbdfee1d3bdeeb3e7275b0f569 < .docker/php83/Dockerfile
+	docker container run --rm --interactive hadolint/hadolint:v2.17.0@sha256:fcfb13bca1f605f3eb57d6afe57feb3451d1d4cbdfee1d3bdeeb3e7275b0f569 < .docker/php85/Dockerfile
 
 .PHONY: help
 help: ## Displays this list of targets with descriptions
