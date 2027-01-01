@@ -4,7 +4,6 @@
 [![Merge](https://github.com/ergebnis/phpunit-slow-test-detector/actions/workflows/merge.yaml/badge.svg)](https://github.com/ergebnis/phpunit-slow-test-detector/actions/workflows/merge.yaml)
 [![Nightly](https://github.com/ergebnis/phpunit-slow-test-detector/actions/workflows/nightly.yaml/badge.svg)](https://github.com/ergebnis/phpunit-slow-test-detector/actions/workflows/nightly.yaml)
 [![Release](https://github.com/ergebnis/phpunit-slow-test-detector/actions/workflows/release.yaml/badge.svg)](https://github.com/ergebnis/phpunit-slow-test-detector/actions/workflows/release.yaml)
-[![Renew](https://github.com/ergebnis/phpunit-slow-test-detector/actions/workflows/renew.yaml/badge.svg)](https://github.com/ergebnis/phpunit-slow-test-detector/actions/workflows/renew.yaml)
 
 [![Code Coverage](https://codecov.io/gh/ergebnis/phpunit-slow-test-detector/branch/main/graph/badge.svg)](https://codecov.io/gh/ergebnis/phpunit-slow-test-detector)
 
