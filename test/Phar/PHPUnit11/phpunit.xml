@@ -27,6 +27,9 @@
             <parameter name="maximum-duration" value="50"/>
         </bootstrap>
     </extensions>
+    <php>
+        <ini name="memory_limit" value="512M"/>
+    </php>
     <testsuites>
         <testsuite name="Unit Tests">
             <directory>.</directory>

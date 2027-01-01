@@ -22,6 +22,9 @@
     stopOnIncomplete="false"
     stopOnSkipped="false"
 >
+    <php>
+        <ini name="memory_limit" value="512M"/>
+    </php>
     <testsuites>
         <testsuite name="End-to-End Tests">
             <directory suffix=".phpt">.</directory>
