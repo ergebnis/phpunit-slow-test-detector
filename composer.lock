@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "ac0de8295a2cdffd7aea43e0ff8d5207",
+    "content-hash": "7ce7475d246b04db9b8710a3fcddf669",
     "packages": [
         {
             "name": "doctrine/instantiator",
@@ -2701,21 +2701,21 @@
         },
         {
             "name": "ergebnis/php-cs-fixer-config",
-            "version": "7.0.1",
+            "version": "7.0.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/ergebnis/php-cs-fixer-config.git",
-                "reference": "66e1598e8d2fdb5f6bfd0e75c2ceb24fa477bc5b"
+                "reference": "9d1d8e99a672079d24eab7d0e3ef82bca23772f6"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/ergebnis/php-cs-fixer-config/zipball/66e1598e8d2fdb5f6bfd0e75c2ceb24fa477bc5b",
-                "reference": "66e1598e8d2fdb5f6bfd0e75c2ceb24fa477bc5b",
+                "url": "https://api.github.com/repos/ergebnis/php-cs-fixer-config/zipball/9d1d8e99a672079d24eab7d0e3ef82bca23772f6",
+                "reference": "9d1d8e99a672079d24eab7d0e3ef82bca23772f6",
                 "shasum": ""
             },
             "require": {
                 "ext-filter": "*",
-                "friendsofphp/php-cs-fixer": "~3.96.2",
+                "friendsofphp/php-cs-fixer": "~3.96.3",
                 "kubawerlos/php-cs-fixer-custom-fixers": "~3.37.6",
                 "php": "~7.4.0 || ~8.0.0 || ~8.1.0 || ~8.2.0 || ~8.3.0 || ~8.4.0 || ~8.5.0 || ~8.6.0 || ~8.7.0"
             },
@@ -2772,7 +2772,7 @@
                 "security": "https://github.com/ergebnis/php-cs-fixer-config/blob/main/.github/SECURITY.md",
                 "source": "https://github.com/ergebnis/php-cs-fixer-config"
             },
-            "time": "2027-01-02T09:34:30+00:00"
+            "time": "2027-01-02T12:03:13+00:00"
         },
         {
             "name": "ergebnis/rector-config",
@@ -3095,16 +3095,16 @@
         },
         {
             "name": "friendsofphp/php-cs-fixer",
-            "version": "v3.96.2",
+            "version": "v3.96.3",
             "source": {
                 "type": "git",
                 "url": "https://github.com/PHP-CS-Fixer/PHP-CS-Fixer.git",
-                "reference": "6f84ef8745ab3b021fccaf7cd0a242600a362022"
+                "reference": "0ef626ec8a03fef2adf8eda171ca7df064273bff"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/PHP-CS-Fixer/PHP-CS-Fixer/zipball/6f84ef8745ab3b021fccaf7cd0a242600a362022",
-                "reference": "6f84ef8745ab3b021fccaf7cd0a242600a362022",
+                "url": "https://api.github.com/repos/PHP-CS-Fixer/PHP-CS-Fixer/zipball/0ef626ec8a03fef2adf8eda171ca7df064273bff",
+                "reference": "0ef626ec8a03fef2adf8eda171ca7df064273bff",
                 "shasum": ""
             },
             "require": {
@@ -3187,7 +3187,7 @@
             ],
             "support": {
                 "issues": "https://github.com/PHP-CS-Fixer/PHP-CS-Fixer/issues",
-                "source": "https://github.com/PHP-CS-Fixer/PHP-CS-Fixer/tree/v3.96.2"
+                "source": "https://github.com/PHP-CS-Fixer/PHP-CS-Fixer/tree/v3.96.3"
             },
             "funding": [
                 {
@@ -3195,7 +3195,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2027-01-01T23:54:16+00:00"
+            "time": "2027-01-02T11:38:51+00:00"
         },
         {
             "name": "justinrainbow/json-schema",
